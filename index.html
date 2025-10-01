@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="robots" content="index, follow">
+        
+        <link rel="alternate" type="application/rss+xml" title="RSS" href="https://ayakarch.site/rss.xml">
+        
+        <title></title>
+
+        <link rel="preload" href="https://ayakarch.site/css/style.css" as="style">
+        <link rel="stylesheet" href="https://raw.githack.com/Speyll/suCSS/main/reset-min.css" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://raw.githack.com/Speyll/suCSS/main/suCSS-min.css" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://ayakarch.site/css/style.css">
+        <link rel="stylesheet" href="https://ayakarch.site/css/custom.css">
+
+        <!-- Add favicon with appropriate sizes -->
+        <link rel="icon" href="https:&#x2F;&#x2F;ayakarch.site/cmm.ico">
+        
+    </head>
+    <body>
+        
+        
+        
+        
+        <nav id="nav-bar">
+            
+            <a href="&#x2F;" class="">
+                
+                &#x2F;home&#x2F;
+            </a>
+            
+            <a href="&#x2F;blog" class="">
+                
+                &#x2F;blog&#x2F;
+            </a>
+            
+            <a href="&#x2F;link" class="">
+                
+                &#x2F;link&#x2F;
+            </a>
+            
+            <a href="&#x2F;misc" class="">
+                
+                &#x2F;misc&#x2F;
+            </a>
+            
+            <a href="&#x2F;about" class="">
+                
+                &#x2F;about&#x2F;
+            </a>
+            
+
+            <div class="theme-toggle" id="theme-toggle" role="button" tabindex="0" aria-label="Toggle theme"
+                data-icon-base="https://ayakarch.site/icons.svg"
+                data-icon-dark="#darkMode"
+                data-icon-light="#lightMode"
+                data-sound-src="https://ayakarch.site/click.ogg">
+                <svg class="icon">
+                    <use id="theme-icon"></use>
+                </svg>
+            </div>
+        </nav> 
+<!-- BEGIN: Shared editable note (in-flow, tiếng Việt) -->
+<style>
+  #shared-note-block {
+    box-sizing: border-box;
+    margin: 18px auto;
+    padding: 12px;
+    max-width: 1100px;
+    width: calc(100% - 40px);
+    background: linear-gradient(180deg, #0f1720 0%, #111319 100%);
+    border: 2px dashed rgba(120,140,160,0.12);
+    border-radius: 8px;
+    color: #dce7ef;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    box-shadow: 0 6px 18px rgba(4,6,10,0.45);
+  }
+
+  #note-panel { display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap; }
+  #note-preview {
+    flex: 1 1 560px;
+    min-height: 90px;
+    padding: 12px;
+    background: rgba(36,48,60,0.6);
+    border-radius: 6px;
+    color: #cfe6ff;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow: hidden;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  #note-controls { width: 220px; min-width:160px; display:flex; flex-direction:column; gap:10px; }
+  #note-controls button { padding:8px 10px; border-radius:6px; border:1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.03); color:#e8f6ff; cursor:pointer; }
+  #note-meta-inline { color: #9fb4c9; font-size:13px; }
+
+  #note-modal { display:none; position:fixed; inset:0; z-index:100000; align-items:center; justify-content:center; background: rgba(0,0,0,0.45); }
+  #note-modal .card { background:#0b0d0f; padding:16px; border-radius:8px; width: min(880px, 95%); color:#d9eefb; box-shadow:0 10px 40px rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.03); }
+  #note-modal textarea, #note-modal input[type="password"] { width:100%; padding:10px; border-radius:6px; border:1px solid #1f2933; background:#071018; color:#d9eefb; margin-top:8px; }
+
+  @media (max-width:780px){
+    #note-controls { width:100%; flex-direction:row; justify-content:space-between; gap:8px; flex-basis:100%; }
+    #note-preview { flex-basis:100%; }
+    #shared-note-block { padding:10px; margin:12px auto; }
+  }
+</style>
+
+<div id="shared-note-block" role="region" aria-label="Mời người đẹp coi note  nèkkk-meozzz">
+  <div id="note-panel">
+    <div id="note-preview" aria-live="polite">Meoz đang tải ghi chú nè...</div>
+
+    <div id="note-controls">
+      <div id="note-meta-inline">Đã cập nhật: <span id="note-updated">—</span></div>
+      <button id="view-note-btn" type="button">Xem</button>
+      <button id="open-note-editor" type="button">Sửa</button>
+      <small style="color:#8ea6bb;font-size:12px">meozzz....</small>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: dùng cho cả mở khóa xem và sửa -->
+<div id="note-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong id="modal-title">Mở khóa ghi chú</strong>
+      <button id="close-note-editor" style="padding:6px 10px;border-radius:6px;">Đóng</button>
+    </div>
+
+    <div id="modal-body" style="margin-top:8px;">
+      <!-- nội dung modal sẽ được chèn động -->
+    </div>
+
+    <div id="save-status" style="margin-top:8px;color:#f66;font-size:13px"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const ENDPOINT = '/save_note.php';
+  const preview = document.getElementById('note-preview');
+  const updatedEl = document.getElementById('note-updated');
+  const refreshBtn = document.getElementById('refresh-note');
+  const viewBtn = document.getElementById('view-note-btn');
+  const openBtn = document.getElementById('open-note-editor');
+  const modal = document.getElementById('note-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalBody = document.getElementById('modal-body');
+  const closeBtn = document.getElementById('close-note-editor');
+  const statusEl = document.getElementById('save-status');
+
+  // lấy mã view đã lưu trong session (nếu user đã mở khóa trước đó)
+  function getSavedViewCode() {
+    try { return sessionStorage.getItem('site_note_view_code') || ''; } catch(e) { return ''; }
+  }
+  function saveViewCode(c) {
+    try { sessionStorage.setItem('site_note_view_code', c); } catch(e) {}
+  }
+
+  async function loadNote() {
+    const viewCode = getSavedViewCode();
+    const qs = '?t=' + Date.now() + (viewCode ? '&view_code=' + encodeURIComponent(viewCode) : '');
+    try {
+      const res = await fetch(ENDPOINT + qs, { cache: 'no-store' });
+      if (!res.ok) {
+        console.error('loadNote: server responded', res.status);
+        preview.textContent = 'Meoz bị lỗi rùii,kêu kaze sửa đii';
+        updatedEl.textContent = '—';
+        return;
+      }
+      const data = await res.json();
+      if (data.locked) {
+        preview.textContent = 'Nhập mã xem đii meoz mới cho coi nhen';
+      } else {
+        preview.textContent = data.note && data.note.length ? data.note : 'trống không quáaa:<';
+      }
+      updatedEl.textContent = data.updated ? new Date(data.updated).toLocaleString() : '—';
+    } catch (err) {
+      console.error('loadNote error', err);
+      preview.textContent = 'meoz bị cắn cáp rùii';
+      updatedEl.textContent = '—';
+    }
+  }
+
+  // Modal cho chức năng Xem (chỉ yêu cầu mã xem)
+  viewBtn.addEventListener('click', () => {
+    statusEl.textContent = '';
+    modalTitle.textContent = 'tò mò huh,vậy nhập mã đi meoz mới cho coi:v';
+    modalBody.innerHTML = `
+      <label style="display:block;font-size:13px;color:#9fb4c9">Mã xem</label>
+      <input id="modal-view-input" type="password" placeholder="Nhập mã xem">
+      <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+        <button id="modal-view-submit" style="padding:8px 12px;border-radius:6px">Mở khóa</button>
+      </div>
+    `;
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden','false');
+
+    document.getElementById('modal-view-submit').addEventListener('click', async () => {
+      const code = document.getElementById('modal-view-input').value.trim();
+      if (!code) { statusEl.style.color = '#f66'; statusEl.textContent = 'Nhập vô đây nèkk'; return; }
+      statusEl.style.color = '#ddd'; statusEl.textContent = 'Chờ meoz xíu nhee';
+      try {
+        const res = await fetch(ENDPOINT + '?t=' + Date.now() + '&view_code=' + encodeURIComponent(code), { cache: 'no-store' });
+        const j = await res.json();
+        if (!res.ok) {
+          statusEl.style.color = '#f66';
+          statusEl.textContent = j && j.error ? j.error : 'Mở khóa thất bại';
+          console.error('sai mã rùii', res.status, j);
+          return;
+        }
+        if (!j.locked) {
+          saveViewCode(code);
+          preview.textContent = j.note && j.note.length ? j.note : 'ểh...chưa có gì ở đây cả~';
+          updatedEl.textContent = j.updated ? new Date(j.updated).toLocaleString() : updatedEl.textContent;
+          statusEl.style.color = '#7ac17a';
+          statusEl.textContent = 'Được rùi coi đi~';
+          setTimeout(() => { statusEl.textContent = ''; modal.style.display = 'none'; }, 700);
+        } else {
+          statusEl.style.color = '#f66';
+          statusEl.textContent = 'Tò mò hử?meoz chặn cửa đó,nhập lại mã đi';
+        }
+      } catch (err) {
+        console.error('view unlock exception', err);
+        statusEl.style.color = '#f66';
+        statusEl.textContent = 'Lỗi mạng';
+      }
+    });
+  });
+
+  // Modal cho chức năng Sửa (yêu cầu mã sửa + nội dung)
+  openBtn.addEventListener('click', async () => {
+    statusEl.textContent = '';
+    modalTitle.textContent = 'Sửa ghi chú (yêu cầu mã meoz mới cho sửa)';
+    let curNote = '';
+    try {
+      const viewCode = getSavedViewCode();
+      const res = await fetch(ENDPOINT + '?t=' + Date.now() + (viewCode ? '&view_code=' + encodeURIComponent(viewCode) : ''), { cache: 'no-store' });
+      if (res.ok) {
+        const j = await res.json();
+        curNote = j.locked ? '' : (j.note || '');
+      }
+    } catch(e){ curNote = ''; }
+
+    modalBody.innerHTML = `
+      <label style="display:block;font-size:13px;color:#9fb4c9">Mã sửa</label>
+      <input id="modal-edit-input" type="password" placeholder="Nhập mã sửa">
+      <label style="display:block;font-size:13px;color:#9fb4c9;margin-top:8px">Nội dung ghi chú</label>
+      <textarea id="modal-edit-textarea" placeholder="Viết ghi chú ở đây...">${(curNote || '')}</textarea>
+      <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+        <button id="modal-save-submit" style="padding:8px 12px;border-radius:6px">Lưu</button>
+      </div>
+    `;
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden','false');
+
+    document.getElementById('modal-save-submit').addEventListener('click', async () => {
+      const editCode = document.getElementById('modal-edit-input').value.trim();
+      const newNote = document.getElementById('modal-edit-textarea').value;
+      if (!editCode) { statusEl.style.color = '#f66'; statusEl.textContent = 'Nhập mã sửa đi meoz mới cho'; return; }
+      statusEl.style.color = '#ddd'; statusEl.textContent = 'Chờ meoz xíu meoz lưu cho';
+      try {
+        const r = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ edit_code: editCode, note: newNote })
+        });
+
+        const j = await r.json();
+        if (!r.ok) {
+          statusEl.style.color = '#f66';
+          statusEl.textContent = j && j.error ? j.error : 'Lưu thất bại';
+          console.error('save failed', r.status, j);
+          return;
+        }
+
+        // CẬP NHẬT GIAO DIỆN NGAY (giải quyết lỗi không hiển thị sau khi lưu)
+        preview.textContent = j.note || newNote;
+        updatedEl.textContent = j.updated ? new Date(j.updated).toLocaleString() : updatedEl.textContent;
+        // Xóa mã view cache để lần load sau fetch về server mới nhất
+        sessionStorage.removeItem('site_note_view_code');
+
+        statusEl.style.color = '#7ac17a';
+        statusEl.textContent = 'Đã lưu';
+        setTimeout(() => { statusEl.textContent = ''; modal.style.display = 'none'; }, 700);
+
+        // Tùy chọn: nạp lại từ server để chắc chắn
+        setTimeout(loadNote, 800);
+      } catch (err) {
+        console.error('save exception', err);
+        statusEl.style.color = '#f66';
+        statusEl.textContent = 'Lỗi mạng';
+      }
+    });
+  });
+
+  closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden','true');
+    statusEl.textContent = '';
+    modalBody.innerHTML = '';
+  });
+
+  refreshBtn.addEventListener('click', loadNote);
+
+  // khởi tạo: nạp ghi chú (nếu có mã xem trong session sẽ tự mở)
+  loadNote();
+})();
+</script>
+<!-- END: Shared editable note -->
+
+        <main>
+            
+    <section id="introduce">
+        <h1><i><b>Ajiora</b></i></h1>
+        <p>1 chiếc blog web nhỏ xíu:v (updating...)</p>
+        <p>sau này là note chung trên này luôn nhee:v</P>
+        <p>chờ a thêm chức năng note luôn:> </P>
+    </section>
+
+    <section id="about">
+        <p>This website is <b style="color: yellow;">FAST</b>, <b style="color: yellow;">AD-FREE</b> and protected by <b style="color: orange;">CLOUDFLARE</b> !!!</p>
+    </section>
+    <h1>ajiora is/was listening to:</h1>
+    <section id="music_widget">
+        <style>
+    
+            #now-playing {
+                display: flex;
+                flex-direction: column;
+                border: 2px dashed var(--accent);
+                border-radius: 10px;
+                width: 800px;
+                overflow: hidden;
+                margin-bottom: 20px;
+            }
+            
+            #now-playing:hover {
+                transform: scale(1.05);
+                transition: .2s all;
+                background: var(--bg);
+            }
+    
+    
+            #content {
+                display: flex;
+                align-items: center;
+                padding: 15px;
+            }
+    
+            #album-art {
+                width: 100px;
+                height: 100px;
+                border-radius: 5px;
+                margin-right: 15px;
+            }
+    
+            #details {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+            }
+    
+            .info {
+                margin: 5px 0;
+            }
+    
+            .info a {
+                color: #1db954;
+                text-decoration: none;
+            }
+    
+            .info a:hover {
+                text-decoration: underline;
+            }
+
+            @media (max-width: 768px) {
+                #now-playing {
+                    width: 350px;
+                }
+            }
+        </style>
+    
+        <div id="now-playing">
+            <div id="content">
+                <img id="album-art" src="placeholder.png" alt="Album Art">
+                <div id="details">
+                    <div id="song-name" class="info">
+                        <a href="#" target="_blank">Song Name</a>
+                    </div>
+                    <div id="artist-name" class="info">Artist Name</div>
+                    <div id="album-name" class="info">Album Name</div>
+                    <div id="footer" style="font-size: 0.9em;">
+                        <i>Powered by <a href="https://www.last.fm" target="_blank" style="color: #1db954; text-decoration: none;">Last.fm</a></i>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    
+        <script>
+            async function fetchLastPlayedSong() {
+                const username = 'K4ahr';
+                const apiKey = '06ad86458637a9f40bf4adae89006bd7'; //"If you are seeing this line, then you have found my last.fm API key. Please do not make any unauthorized usage with it :("
+                const url = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${username}&api_key=${apiKey}&format=json`;
+    
+                try {
+                    const response = await fetch(url);
+                    const data = await response.json();
+                    const track = data.recenttracks.track[0];
+    
+                    // Update HTML
+                    document.getElementById('album-art').src = track.image[2]['#text'] || 'placeholder.png';
+                    const songNameElement = document.getElementById('song-name').querySelector('a');
+                    songNameElement.textContent = track.name || 'Unknown Song';
+                    songNameElement.href = track.url || '#';
+    
+                    document.getElementById('artist-name').textContent = track.artist['#text'] || 'Unknown Artist';
+                    document.getElementById('album-name').textContent = track.album['#text'] || 'Unknown Album';
+                } catch (error) {
+                    console.error('Error fetching song data:', error);
+                    document.getElementById('song-name').textContent = 'Error fetching song data';
+                }
+            }
+    
+            // Fetch song data on load
+            fetchLastPlayedSong();
+    
+            // Optionally refresh every 60 seconds
+            setInterval(fetchLastPlayedSong, 60000);
+        </script>
+    </section>
+
+
+
+    <section id="site-map">
+        <h2>Site Map(map của web:v)</h2>
+        <ul>
+            <li>
+                <a href="https://ayakarch.site/misc" style="display: inline;">Miscellaneous:</a>
+                <p style="display: inline; margin: 0;">Where I share other stuff</p>
+            </li>
+            <li>
+                <a href="https://ayakarch.site/blog" style="display: inline;">Blog:</a>
+                <p style="display: inline; margin: 0;">If you want to listen to me yapping(nếu thích nghe tui lảm nhảm)</p>
+            </li>
+            <li>
+                <a href="https://ayakarch.site/link" style="display: inline;">Webring:(1 số web khác)</a>
+                <p style="display: inline; margin: 0;">Cool websites and cool people</p>
+            </li>
+            <li>
+                <a href="https://ayakarch.site/about" style="display: inline;">About me:(về tuii)</a>
+                <p style="display: inline; margin: 0;">Should be “explanatory,” no ?</p>
+            </li>
+            <li>
+                <a href="https://status.k4ahr.work/status/main" style="display: inline;">Services's Status:</a>
+                <p style="display: inline; margin: 0;">My self-hosted services's status</p>
+            </li>
+        </ul>
+    </section>
+
+        <section id="contact">
+        <h2>Online Presence</h2>
+        <ul>
+            <li>
+                <p style="display: inline; margin: 0;">Mail:</p>
+                <a href="mailto:huy97877@gmail.com" style="display: inline;">huy97877[at]gmail.com</a>
+            </li>
+            <li>
+                <p style="display: inline; margin: 0;">Mastodon:</p>
+                <a href="https://mastodon.social/@kabonar0" style="display: inline;">NotKabonarA</a>
+            </li>
+            <li>
+                <p style="display: inline; margin: 0;">Last.fm:</p>
+                <a href="https://www.last.fm/user/K4ahr" style="display: inline;">K4ahr</a>
+            </li>
+            <li>
+                <p style="display: inline; margin: 0;">Blog's RSS:</p>
+                <a href="/blog/atom.xml" style="display: inline;">Here</a>
+            </li>
+        </ul>
+    </section>
+
+    <section id="counter" style="text-align: center;">
+        <img style="margin: 1rem auto;" src="https://count.getloli.com/@@K4ahr?name=%40K4ahr&theme=rule34&padding=7&offset=0&align=top&scale=1&pixelated=1&darkmode=auto">
+    </section>
+
+
+
+        </main>
+
+        <footer>
+            
+    <h2><i>"Cuộc đời còn bao nhiêu điều mình sẽ mãi chưa làm"</i></h2>
+    <h2><i>"Vẽ mây thì có gió,vẽ đời thì có em~"</i></h2>
+    <section id="button">
+        <img src="https://ayakarch.site/button/k4ahr.gif" title="My webring button, use this if you want to add me to your website." style="display: inline-block;" width="88">
+        <a href="https://www.youtube.com/watch?v=9mA7h1jfxc8"><img src="https://ayakarch.site/button/ngot.gif" style="display: inline-block;" width="88"></a>
+        <img src="https://ayakarch.site/button/cinnamonroll.gif" style="display: inline-block;" width="88">
+        <img src="https://ayakarch.site/button/insanity.gif" style="display: inline-block;" width="88">
+        <img src="https://ayakarch.site/button/miku.gif" style="display: inline-block;" width="88">
+    </section>
+
+    <p id="changelog">&copy;  ajiora, <a href="https://github.com/kze1337/blog_site">open-sourced</a> under the <a href="https://opensource.org/license/mit">MIT License</a></p>
+    <p>Made using <a rel="noopener noreferrer" href="https://github.com/Speyll/anemone" target="_blank">anemone</a> Zola theme</p>
+  
+        </footer>
+
+        <!-- Move JS to end of body and add defer -->
+        <script src="https://ayakarch.site/js/script.js" defer></script>
+    </body>
+</html>
